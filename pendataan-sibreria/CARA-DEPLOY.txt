@@ -1,0 +1,21 @@
+PENDATAAN RESERVASI SIBRERIA (versi terpisah)
+
+Isi folder ini:
+  index.html, app.css, meja-data.js, vercel.json, folder img
+
+CARA MEMASANG DI VERCEL
+1. Buka github.com > New repository. Beri nama huruf kecil, misalnya  pendataan-sibreria  (pilih Private agar lebih aman).
+2. Klik "uploading an existing file", seret SEMUA isi folder ini (bukan file zip-nya), lalu Commit changes.
+3. Buka vercel.com > Add New > Project > pilih repository pendataan-sibreria > Import > Deploy.
+4. Salin link hasilnya (misalnya pendataan-sibreria.vercel.app). Itu link program pendataan.
+
+CARA MEMAKAI
+1. Pelanggan mengirim reservasi lewat WhatsApp dari website SIBRERIA.
+2. Salin pesan WhatsApp-nya, tempel di kolom "Masukkan pesan WhatsApp", klik "Proses pesan".
+3. Atur status (Menunggu / Dikonfirmasi / Selesai / Batal). Reservasi yang bentrok meja ditandai merah.
+4. Klik "Unduh Excel (.xlsx)" untuk mendapat file Excel berisi 4 lembar: Reservasi, Rincian Pesanan, Ringkasan Harian, Pemakaian Meja.
+
+CATATAN
+- Data tersimpan di browser perangkat yang dipakai (tidak dikirim ke server). Gunakan satu perangkat yang sama, dan rutin "Cadangkan (JSON)".
+- Opsional: buka index.html, isi PIN di bagian PENGATURAN (atas script) untuk menambah pengaman sederhana, dan isi URL_WEBSITE.
+- Jika denah meja website diubah (meja-data.js), salin juga meja-data.js yang sama ke folder ini.

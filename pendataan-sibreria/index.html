@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pendataan Reservasi · SIBRERIA Admin</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+body{background:#FBF4E6}
+.pg{width:min(1240px,100% - 32px);margin:0 auto;padding:104px 0 60px}
+.pg h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:6px}
+.pg .intro{color:var(--lembut);max-width:70ch;margin-bottom:22px}
+.kartu-p{background:#fffaf0;border:1px solid var(--garis);border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 10px 28px rgba(59,33,18,.06)}
+.kartu-p h2{font-size:1.25rem;margin-bottom:10px}
+.langkah-p{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;margin-bottom:18px}
+.langkah-p li{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:14px 16px;font-size:.93rem;color:var(--lembut)}
+.langkah-p b{display:block;color:var(--espresso);font-family:var(--serif);margin-bottom:2px}
+textarea.pesan{width:100%;min-height:170px;border-radius:14px;border:1.5px solid var(--garis);padding:14px;font:600 .93rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:#fff;color:var(--espresso);resize:vertical}
+.baris-t{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:700 .93rem var(--sans);cursor:pointer;background:linear-gradient(135deg,#8A4E28,#6B3A1D);color:#fff;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.garis{background:#fff;color:var(--cokelat);border:1.5px solid var(--cokelat)}
+.btn.hijau{background:linear-gradient(135deg,#4F7F27,#3E6A1D)}.btn.merah{background:#fff;color:#C9372C;border:1.5px solid #C9372C}
+.hasil{margin-top:10px;font-weight:700;min-height:1.4em}.hasil.ok{color:#3E6A1D}.hasil.err{color:#C9372C}
+.form-m{display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.form-m.buka{display:grid}
+.form-m label{display:grid;gap:4px;font-weight:700;font-size:.85rem}
+.form-m input,.form-m select,.filter-p input,.filter-p select{padding:10px 12px;border-radius:12px;border:1.5px solid var(--garis);background:#fff;font:600 .95rem var(--sans);color:var(--espresso);width:100%}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat div{background:linear-gradient(160deg,#3B2112,#5A3320);color:#FBF4E6;border-radius:18px;padding:16px}
+.stat b{display:block;font:700 1.7rem var(--serif);color:#F2D9A0}.stat span{font-size:.85rem;color:#CDBBA0}
+.filter-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px}
+.filter-p label{display:grid;gap:4px;font-weight:700;font-size:.85rem}
+.tabel-w{overflow:auto;border-radius:16px;border:1px solid var(--garis);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:1000px;font-size:.9rem}
+th{background:#7A4524;color:#fff;text-align:left;padding:11px 10px;font-weight:700;position:sticky;top:0;white-space:nowrap}
+td{padding:10px;border-top:1px solid #F1E6CF;vertical-align:top}
+tr.bentrok td{background:#FFE9E7}.badge-b{display:inline-block;background:#C9372C;color:#fff;border-radius:999px;font-size:.7rem;padding:2px 8px;margin-left:6px;font-weight:700}
+.tier-b{display:inline-block;border-radius:999px;color:#fff;font-size:.72rem;padding:2px 9px;font-weight:700}
+td select{padding:6px 8px;border-radius:10px;border:1.5px solid var(--garis);font:700 .85rem var(--sans)}
+td select.s-Dikonfirmasi{background:#C6EFCE}td select.s-Batal{background:#FFC7CE}td select.s-Selesai{background:#E4E4E4}td select.s-Menunggu{background:#FFEB9C}
+.hapus{border:0;background:transparent;color:#C9372C;font-weight:700;cursor:pointer}
+.kosong-t{padding:30px;text-align:center;color:var(--lembut)}
+.meja-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.meja-grid div{border:2px solid var(--s);border-radius:12px;text-align:center;padding:6px 2px;font-weight:700;font-size:.85rem;background:var(--f)}
+.meja-grid div small{display:block;font-weight:600;font-size:.68rem;color:var(--lembut)}
+.meja-grid div.pakai{background:var(--s);color:#fff}.meja-grid div.pakai small{color:#fff;opacity:.85}
+@media(max-width:700px){.langkah-p{grid-template-columns:1fr}.pg{padding-top:92px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><img src="img/logo.png" alt=""><b>SIBRERIA Admin</b></a>
+  <a class="tombol garis" id="linkWeb" href="#" style="padding:9px 18px;display:none" target="_blank" rel="noopener">Buka website SIBRERIA</a>
+</div></header>
+
+<main class="pg">
+  <h1>Pendataan Reservasi</h1>
+  <p class="intro">Program untuk admin SIBRERIA. Salin pesan reservasi dari WhatsApp, tempel di sini, dan data langsung tersusun rapi lalu bisa diunduh sebagai file Excel. Semua data tersimpan di browser ini saja dan tidak dikirim ke mana pun.</p>
+  <ol class="langkah-p">
+    <li><b>1. Tempel pesan</b>Salin satu atau banyak pesan reservasi dari WhatsApp, lalu tempel di kolom di bawah.</li>
+    <li><b>2. Cek dan atur status</b>Ubah status (Menunggu, Dikonfirmasi, Selesai, Batal). Meja yang bentrok ditandai merah.</li>
+    <li><b>3. Unduh Excel</b>Klik "Unduh Excel" untuk mendapatkan file .xlsx berisi 4 lembar data.</li>
+  </ol>
+
+  <section class="kartu-p">
+    <h2>Masukkan pesan WhatsApp</h2>
+    <textarea class="pesan" id="pesan" placeholder="Tempel pesan reservasi di sini. Boleh lebih dari satu pesan sekaligus."></textarea>
+    <div class="baris-t"><button class="btn" id="proses" type="button">Proses pesan</button><button class="btn garis" id="contoh" type="button">Muat contoh</button><button class="btn garis" id="manual" type="button">Tambah manual</button></div>
+    <p class="hasil" id="hasil" role="status"></p>
+    <div class="form-m" id="formM">
+      <label>Nama<input id="mNama"></label><label>Tanggal<input type="date" id="mTgl"></label><label>Jam<input type="time" id="mJam"></label>
+      <label>Tamu<input type="number" id="mTamu" min="1" max="10" value="2"></label><label>Meja<select id="mMeja"></select></label>
+      <label>Estimasi total (Rp)<input type="number" id="mTotal" min="0" value="0"></label><label>Catatan<input id="mCat"></label>
+      <div style="align-self:end"><button class="btn hijau" id="simpanM" type="button">Simpan</button></div>
+    </div>
+  </section>
+
+  <div class="stat" id="stat"></div>
+
+  <section class="kartu-p">
+    <h2>Data reservasi</h2>
+    <div class="filter-p">
+      <label>Tanggal<input type="date" id="fTgl"></label>
+      <label>Status<select id="fStatus"><option value="">Semua</option><option>Menunggu</option><option>Dikonfirmasi</option><option>Selesai</option><option>Batal</option></select></label>
+      <label>Cari<input id="fCari" placeholder="Nama atau kode"></label>
+    </div>
+    <div class="baris-t" style="margin:0 0 12px"><button class="btn hijau" id="unduh" type="button">Unduh Excel (.xlsx)</button><button class="btn garis" id="cadang" type="button">Cadangkan (JSON)</button><label class="btn garis" style="margin:0">Pulihkan (JSON)<input type="file" id="pulih" accept=".json" hidden></label><button class="btn merah" id="hapusSemua" type="button">Hapus semua</button></div>
+    <div class="tabel-w"><table><thead><tr><th>Kode</th><th>Tanggal</th><th>Jam</th><th>Nama</th><th>Tamu</th><th>Meja</th><th>Tipe</th><th>Area</th><th>Estimasi</th><th>Status</th><th>Catatan</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+
+  <section class="kartu-p">
+    <h2>Pemakaian meja <span id="tglMeja" style="color:var(--lembut);font-weight:600;font-size:.95rem"></span></h2>
+    <div class="meja-grid" id="mejaGrid"></div>
+  </section>
+</main>
+
+<script src="meja-data.js"></script>
+<script>
+/* ============ PENGATURAN ============ */
+const URL_WEBSITE = "";   // isi dengan link Vercel website SIBRERIA, contoh: "https://sibreria.vercel.app"
+const PIN = "";           // opsional: isi angka/kata sandi untuk membuka halaman (pengaman sederhana, bukan keamanan penuh)
+/* ====================================== */
+if (URL_WEBSITE){ const a = document.getElementById("linkWeb"); a.href = URL_WEBSITE; a.style.display = ""; }
+if (PIN && sessionStorage.getItem("pin-sibreria") !== PIN){
+  const k = document.createElement("div"); k.style.cssText = "position:fixed;inset:0;z-index:500;background:#2B170C;display:grid;place-items:center;padding:24px";
+  k.innerHTML = '<form style="background:#FBF4E6;border-radius:24px;padding:30px;width:min(360px,100%);text-align:center"><img src="img/logo.png" alt="" style="width:84px;margin:0 auto 12px"><h2 style="margin-bottom:6px">Masuk admin</h2><p style="color:#6B5240;margin-bottom:14px">Masukkan PIN untuk membuka pendataan.</p><input type="password" id="pinIn" autocomplete="off" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid #E3D3B4;font:700 1.1rem sans-serif;text-align:center;margin-bottom:12px"><button class="btn" style="width:100%">Buka</button><p id="pinErr" style="color:#C9372C;font-weight:700;margin-top:8px;min-height:1.3em"></p></form>';
+  document.body.appendChild(k);
+  k.querySelector("form").onsubmit = e => { e.preventDefault(); if (k.querySelector("#pinIn").value === PIN){ sessionStorage.setItem("pin-sibreria", PIN); k.remove(); } else k.querySelector("#pinErr").textContent = "PIN salah."; };
+}
+const KEY = "sibreria-pendataan", STATUS = ["Menunggu","Dikonfirmasi","Selesai","Batal"];
+const $ = id => document.getElementById(id);
+const h = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rp = n => "Rp" + (n || 0).toLocaleString("id-ID");
+const BULAN = {januari:1,februari:2,maret:3,april:4,mei:5,juni:6,juli:7,agustus:8,september:9,oktober:10,november:11,desember:12};
+let data = []; try { data = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+const simpan = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
+
+/* ---------- membaca pesan WhatsApp ---------- */
+function tanggalIso(t){
+  let m = t.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/); if (m && BULAN[m[2].toLowerCase()]) return `${m[3]}-${String(BULAN[m[2].toLowerCase()]).padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+  m = t.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/); if (m) return `${m[3].length===2?"20"+m[3]:m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+  return "";
+}
+const angka = s => parseInt(String(s || "0").replace(/\./g, ""), 10) || 0;
+function baca(b){
+  const g = re => { const m = b.match(re); return m ? m[1].trim() : ""; };
+  const nama = g(/^\s*Nama:\s*(.+)$/im), tgl = tanggalIso(g(/^\s*Tanggal:\s*(.+)$/im)), jam = g(/^\s*Jam:\s*(\d{1,2}[:.]\d{2})/im).replace(".", ":");
+  if (!nama || !tgl) return null;
+  const mejaT = g(/^\s*Meja:\s*(.+)$/im), tipeT = g(/^\s*Tipe meja:\s*(.+)$/im), nm = mejaT.match(/No\.?\s*(\d+)/i), no = nm ? +nm[1] : null;
+  let tipe = "", area = "", kursi = 0; const tm = tipeT.match(/^(\w+)\s*(?:\((.*?)\))?/);
+  if (tm){ tipe = tm[1]; if (tm[2]){ const a = tm[2].split(",").map(x => x.trim()); area = a[0] || ""; kursi = parseInt(a[1]) || 0; } }
+  const fix = MEJA.find(x => x.no === no); if (fix){ tipe = tipe || fix.tipe; area = area || fix.area; kursi = kursi || fix.kap; }
+  const items = [...b.matchAll(/^\s*-\s*(\d+)x\s+(.+?)\s+\(Rp\s*([\d.]+)\)\s*$/gm)].map(m => { const q = +m[1], hs = angka(m[3]); return {n:m[2].trim(), q, sub:hs, h:Math.round(hs / q)}; });
+  const total = angka(g(/Estimasi total:\s*Rp\s*([\d.]+)/i)) || items.reduce((a, x) => a + x.sub, 0);
+  return {kode:g(/Kode referensi:\s*(.+)/i) || "MNL-" + Date.now().toString(36).toUpperCase(), masuk:new Date().toISOString(), nama, tgl, jam, tamu:+g(/Jumlah tamu:\s*(\d+)/i) || 0, meja:no, mejaTeks:no ? "No. " + no : (mejaT || "Diatur SIBRERIA"), tipe, area, kursi, items, total, catatan:g(/^\s*Catatan:\s*(.+)$/im), status:"Menunggu", sumber:"WhatsApp"};
+}
+function proses(){
+  const t = $("pesan").value, bag = t.split(/Halo SIBRERIA, saya ingin reservasi\./i).slice(1); let baru = 0, dobel = 0, gagal = 0;
+  bag.forEach(b => { const r = baca(b); if (!r){ gagal++; return; } if (data.some(x => x.kode === r.kode)){ dobel++; return; } data.push(r); baru++; });
+  simpan(); tampil();
+  const el = $("hasil"); el.className = "hasil " + (baru ? "ok" : "err");
+  el.textContent = !bag.length ? "Tidak ditemukan pesan reservasi. Pastikan pesan diawali \"Halo SIBRERIA, saya ingin reservasi.\"" : `${baru} reservasi ditambahkan${dobel ? `, ${dobel} sudah ada (dilewati)` : ""}${gagal ? `, ${gagal} pesan tidak terbaca` : ""}.`;
+  if (baru) $("pesan").value = "";
+}
+
+/* ---------- tampilan ---------- */
+const jamMnt = j => { const [a, b] = (j || "0:0").split(":").map(Number); return a * 60 + b; };
+function bentrokSet(){
+  const s = new Set(); const a = data.filter(r => r.meja && r.status !== "Batal");
+  a.forEach((r, i) => a.forEach((q, j) => { if (i < j && r.meja === q.meja && r.tgl === q.tgl && Math.abs(jamMnt(r.jam) - jamMnt(q.jam)) < 120){ s.add(r.kode); s.add(q.kode); } }));
+  return s;
+}
+function terfilter(){
+  const t = $("fTgl").value, st = $("fStatus").value, q = $("fCari").value.trim().toLowerCase();
+  return data.filter(r => (!t || r.tgl === t) && (!st || r.status === st) && (!q || (r.nama + " " + r.kode).toLowerCase().includes(q))).sort((a, b) => (a.tgl + a.jam).localeCompare(b.tgl + b.jam));
+}
+function tampil(){
+  const bt = bentrokSet(), list = terfilter(), aktif = data.filter(r => r.status !== "Batal");
+  const kota = ["Regular","VIP","Bisnis"].map(t => aktif.filter(r => r.tipe === t).length);
+  $("stat").innerHTML = [[data.length,"Total reservasi"],[data.filter(r => r.status === "Menunggu").length,"Menunggu konfirmasi"],[aktif.reduce((a, r) => a + r.tamu, 0),"Total tamu"],[rp(aktif.reduce((a, r) => a + r.total, 0)),"Estimasi nilai pesanan"],[kota.join(" / "),"Regular / VIP / Bisnis"],[bt.size,"Reservasi bentrok"]].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("");
+  $("tbody").innerHTML = list.length ? list.map(r => { const t = TIER[r.tipe]; return `<tr class="${bt.has(r.kode) ? "bentrok" : ""}"><td>${h(r.kode)}${bt.has(r.kode) ? '<span class="badge-b">Bentrok</span>' : ""}</td><td>${h(r.tgl)}</td><td>${h(r.jam)}</td><td>${h(r.nama)}</td><td>${r.tamu}</td><td>${h(r.mejaTeks)}</td><td>${r.tipe ? `<span class="tier-b" style="background:${t ? t.warna : "#888"}">${h(r.tipe)}</span>` : ""}</td><td>${h(r.area)}</td><td>${rp(r.total)}${r.items.length ? `<br><small>${r.items.map(x => x.q + "× " + h(x.n)).join(", ")}</small>` : ""}</td><td><select data-k="${h(r.kode)}" class="s-${r.status}">${STATUS.map(s => `<option${s === r.status ? " selected" : ""}>${s}</option>`).join("")}</select></td><td>${h(r.catatan)}</td><td><button class="hapus" data-hapus="${h(r.kode)}" aria-label="Hapus">Hapus</button></td></tr>`; }).join("") : `<tr><td colspan="12" class="kosong-t">Belum ada data. Tempel pesan WhatsApp di atas.</td></tr>`;
+  const tg = $("fTgl").value || new Date().toLocaleDateString("sv-SE"); $("tglMeja").textContent = "· " + tg;
+  const pakai = {}; data.filter(r => r.tgl === tg && r.status !== "Batal" && r.meja).forEach(r => pakai[r.meja] = r.nama);
+  $("mejaGrid").innerHTML = MEJA.map(m => { const t = TIER[m.tipe]; return `<div class="${pakai[m.no] ? "pakai" : ""}" style="--s:${t.warna};--f:${t.fill}" title="${pakai[m.no] ? h(pakai[m.no]) : "Kosong"}">${m.no}<small>${pakai[m.no] ? h(pakai[m.no].slice(0, 8)) : m.tipe}</small></div>`; }).join("");
+}
+$("tbody").addEventListener("change", e => { const k = e.target.dataset.k; if (!k) return; const r = data.find(x => x.kode === k); if (r){ r.status = e.target.value; simpan(); tampil(); } });
+$("tbody").addEventListener("click", e => { const k = e.target.dataset.hapus; if (!k || !confirm("Hapus reservasi " + k + "?")) return; data = data.filter(x => x.kode !== k); simpan(); tampil(); });
+["fTgl","fStatus","fCari"].forEach(i => $(i).addEventListener("input", tampil));
+$("proses").onclick = proses;
+$("contoh").onclick = () => { const mk = (k, n, t, j, o, mj, tp, it, tot, c) => `Halo SIBRERIA, saya ingin reservasi.\nKode referensi: ${k}\nNama: ${n}\nTanggal: ${t}\nJam: ${j}\nJumlah tamu: ${o}\nMeja: ${mj}\nTipe meja: ${tp}\n\nPesanan menu:\n${it}\nEstimasi total: ${tot}${c ? "\n\nCatatan: " + c : ""}\n`;
+  $("pesan").value = [mk("SBR-1130-A7K","Fransisco","Senin, 30 November 2026","18:30",4,"No. 12","Regular (Indoor, 4 kursi)","- 2x Espresso (Rp30.000)\n- 1x Croissant Butter (Rp22.000)","Rp52.000","Ulang tahun"), mk("SBR-1130-B2M","Dewi","Senin, 30 November 2026","19:00",8,"No. 7","VIP (Indoor, 8 kursi)","- 2x Beef Burger (Rp90.000)","Rp90.000",""), mk("SBR-1201-C9P","Budi Santoso","Selasa, 1 Desember 2026","10:00",6,"No. 2","Bisnis (Indoor, 8 kursi)","- 6x Caffè Latte (Rp162.000)","Rp162.000","Rapat tim, perlu colokan")].join("\n"); };
+$("manual").onclick = () => $("formM").classList.toggle("buka");
+$("mMeja").innerHTML = `<option value="">Diatur kafe</option>` + MEJA.map(m => `<option value="${m.no}">No. ${m.no} · ${m.tipe} · ${m.area} · ${m.kap} kursi</option>`).join("");
+$("simpanM").onclick = () => { const nama = $("mNama").value.trim(), tgl = $("mTgl").value; if (!nama || !tgl){ alert("Nama dan tanggal wajib diisi."); return; }
+  const no = +$("mMeja").value || null, m = MEJA.find(x => x.no === no);
+  data.push({kode:"MNL-" + Date.now().toString(36).toUpperCase(), masuk:new Date().toISOString(), nama, tgl, jam:$("mJam").value, tamu:+$("mTamu").value || 0, meja:no, mejaTeks:no ? "No. " + no : "Diatur SIBRERIA", tipe:m ? m.tipe : "", area:m ? m.area : "", kursi:m ? m.kap : 0, items:[], total:+$("mTotal").value || 0, catatan:$("mCat").value.trim(), status:"Menunggu", sumber:"Manual"});
+  simpan(); tampil(); $("formM").classList.remove("buka"); ["mNama","mCat"].forEach(i => $(i).value = ""); };
+$("cadang").onclick = () => unduhBlob(new Blob([JSON.stringify(data, null, 1)], {type:"application/json"}), "cadangan-reservasi-sibreria.json");
+$("pulih").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!Array.isArray(d)) throw 0; data = d; simpan(); tampil(); alert("Data dipulihkan: " + d.length + " reservasi."); } catch (x) { alert("File tidak valid."); } }); };
+$("hapusSemua").onclick = () => { if (data.length && confirm("Hapus SEMUA data reservasi di browser ini? Unduh Excel dulu bila perlu.")){ data = []; simpan(); tampil(); } };
+
+/* ---------- pembuat file Excel (.xlsx) tanpa library ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(files){
+  const enc = new TextEncoder(), parts = [], cd = []; let off = 0;
+  files.forEach(f => { const nm = enc.encode(f.name), d = enc.encode(f.data), crc = crc32(d);
+    const lh = new Uint8Array(30 + nm.length), v = new DataView(lh.buffer); v.setUint32(0, 0x04034b50, true); v.setUint16(4, 20, true); v.setUint16(6, 0x0800, true); v.setUint16(12, 0x21, true); v.setUint32(14, crc, true); v.setUint32(18, d.length, true); v.setUint32(22, d.length, true); v.setUint16(26, nm.length, true); lh.set(nm, 30);
+    const ch = new Uint8Array(46 + nm.length), c = new DataView(ch.buffer); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true); ch.set(nm, 46);
+    parts.push(lh, d); cd.push(ch); off += lh.length + d.length; });
+  const sz = cd.reduce((a, b) => a + b.length, 0), end = new Uint8Array(22), e = new DataView(end.buffer);
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, sz, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cd, end], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+const huruf = n => { let s = ""; n++; while (n > 0){ const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+const x = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+const serial = iso => { const m = (iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1899, 11, 30)) / 86400000) : null; };
+/* gaya: 1 judul kolom, 2 teks, 3 uang, 4 tengah, 5 tanggal, 6 teks bungkus, 7 total tebal uang, 8 teks tebal */
+function sheetXml(s){
+  const n = s.baris.length + 1, rows = [s.kolom.map(k => k.h), ...s.baris];
+  const sd = rows.map((r, i) => `<row r="${i + 1}"${i === 0 ? ' ht="24" customHeight="1"' : ""}>` + r.map((v, c) => { const ref = huruf(c) + (i + 1), st = i === 0 ? 1 : (s.kolom[c].st || 2);
+    if (v === null || v === "" || v === undefined) return `<c r="${ref}" s="${st}"/>`;
+    if (typeof v === "number") return `<c r="${ref}" s="${st}"><v>${v}</v></c>`;
+    return `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`; }).join("") + "</row>").join("");
+  const last = huruf(s.kolom.length - 1);
+  let ext = ""; if (s.status != null){ const L = huruf(s.status), rg = `${L}2:${L}2000`; ext += `<conditionalFormatting sqref="${rg}">` + [["Dikonfirmasi",0],["Batal",1],["Selesai",2],["Menunggu",3]].map(([t, d], i) => `<cfRule type="cellIs" dxfId="${d}" priority="${i + 1}" operator="equal"><formula>"${t}"</formula></cfRule>`).join("") + `</conditionalFormatting><dataValidations count="1"><dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="Status" error="Pilih salah satu status." sqref="${rg}"><formula1>"${STATUS.join(",")}"</formula1></dataValidation></dataValidations>`; }
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${s.kolom.map((k, i) => `<col min="${i + 1}" max="${i + 1}" width="${k.w}" customWidth="1"/>`).join("")}</cols><sheetData>${sd}</sheetData>${s.filter === false ? "" : `<autoFilter ref="A1:${last}${n}"/>`}${ext}<pageMargins left="0.5" right="0.5" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>`;
+}
+const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd mmm yyyy"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF7A4524"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3E3C3"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD9C69F"/></left><right style="thin"><color rgb="FFD9C69F"/></right><top style="thin"><color rgb="FFD9C69F"/></top><bottom style="thin"><color rgb="FFD9C69F"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="3" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="4"><dxf><font><color rgb="FF006100"/></font><fill><patternFill><bgColor rgb="FFC6EFCE"/></patternFill></fill></dxf><dxf><font><color rgb="FF9C0006"/></font><fill><patternFill><bgColor rgb="FFFFC7CE"/></patternFill></fill></dxf><dxf><font><color rgb="FF595959"/></font><fill><patternFill><bgColor rgb="FFE4E4E4"/></patternFill></fill></dxf><dxf><font><color rgb="FF9C5700"/></font><fill><patternFill><bgColor rgb="FFFFEB9C"/></patternFill></fill></dxf></dxfs></styleSheet>`;
+function buatXlsx(){
+  const urut = [...data].sort((a, b) => (a.tgl + a.jam).localeCompare(b.tgl + b.jam)), aktif = urut.filter(r => r.status !== "Batal");
+  const s1 = {nama:"Reservasi", status:10, kolom:[{h:"No",w:6,st:4},{h:"Kode",w:16},{h:"Tanggal",w:14,st:5},{h:"Jam",w:8,st:4},{h:"Nama",w:24},{h:"Tamu",w:8,st:4},{h:"Meja",w:12,st:4},{h:"Tipe Meja",w:12,st:4},{h:"Area",w:11,st:4},{h:"Estimasi Total (Rp)",w:18,st:3},{h:"Status",w:15,st:4},{h:"Catatan",w:32,st:6},{h:"Sumber",w:11,st:4},{h:"Waktu Masuk",w:20}],
+    baris:urut.map((r, i) => [i + 1, r.kode, serial(r.tgl), r.jam, r.nama, r.tamu, r.meja ? r.meja : "Diatur", r.tipe, r.area, r.total, r.status, r.catatan, r.sumber, new Date(r.masuk).toLocaleString("id-ID")])};
+  const rinci = []; urut.forEach(r => r.items.forEach(it => rinci.push([r.kode, serial(r.tgl), r.nama, it.n, it.q, it.h, it.sub])));
+  const s2 = {nama:"Rincian Pesanan", kolom:[{h:"Kode",w:16},{h:"Tanggal",w:14,st:5},{h:"Nama",w:24},{h:"Menu",w:34},{h:"Jumlah",w:9,st:4},{h:"Harga Satuan (Rp)",w:18,st:3},{h:"Subtotal (Rp)",w:16,st:3}], baris:rinci};
+  const tgls = [...new Set(urut.map(r => r.tgl))].sort(), hit = (a, f) => a.filter(f).length;
+  const bar = tgls.map(t => { const a = aktif.filter(r => r.tgl === t), d = urut.filter(r => r.tgl === t); return [serial(t), a.length, a.reduce((s, r) => s + r.tamu, 0), hit(a, r => r.tipe === "Regular"), hit(a, r => r.tipe === "VIP"), hit(a, r => r.tipe === "Bisnis"), a.reduce((s, r) => s + r.total, 0), hit(d, r => r.status === "Menunggu"), hit(d, r => r.status === "Dikonfirmasi"), hit(d, r => r.status === "Selesai"), hit(d, r => r.status === "Batal")]; });
+  const s3 = {nama:"Ringkasan Harian", filter:false, kolom:[{h:"Tanggal",w:14,st:5},{h:"Reservasi Aktif",w:15,st:4},{h:"Total Tamu",w:12,st:4},{h:"Regular",w:10,st:4},{h:"VIP",w:8,st:4},{h:"Bisnis",w:9,st:4},{h:"Estimasi Nilai (Rp)",w:19,st:3},{h:"Menunggu",w:11,st:4},{h:"Dikonfirmasi",w:13,st:4},{h:"Selesai",w:9,st:4},{h:"Batal",w:8,st:4}], baris:bar};
+  const pm = MEJA.map(m => { const a = aktif.filter(r => r.meja === m.no); return [m.no, m.tipe, m.area, m.kap, a.length, a.reduce((s, r) => s + r.tamu, 0)]; });
+  const s4 = {nama:"Pemakaian Meja", kolom:[{h:"No Meja",w:10,st:4},{h:"Tipe",w:11,st:4},{h:"Area",w:11,st:4},{h:"Kursi",w:8,st:4},{h:"Jumlah Reservasi",w:17,st:4},{h:"Total Tamu",w:12,st:4}], baris:pm};
+  const sh = [s1, s2, s3, s4], tot = (arr, c) => arr.reduce((a, r) => a + (r[c] || 0), 0);
+  if (bar.length) s3.baris.push(["TOTAL", tot(bar, 1), tot(bar, 2), tot(bar, 3), tot(bar, 4), tot(bar, 5), tot(bar, 6), tot(bar, 7), tot(bar, 8), tot(bar, 9), tot(bar, 10)]);
+  const files = [
+    {name:"[Content_Types].xml", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sh.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`},
+    {name:"_rels/.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:"xl/workbook.xml", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sh.map((s, i) => `<sheet name="${x(s.nama)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`},
+    {name:"xl/_rels/workbook.xml.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sh.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sh.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:"xl/styles.xml", data:STYLES}, ...sh.map((s, i) => ({name:`xl/worksheets/sheet${i + 1}.xml`, data:sheetXml(s)}))];
+  return zip(files);
+}
+function unduhBlob(b, nama){ const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nama; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+$("unduh").onclick = () => { if (!data.length){ alert("Belum ada data untuk diunduh."); return; } unduhBlob(buatXlsx(), "data-reservasi-sibreria-" + new Date().toLocaleDateString("sv-SE") + ".xlsx"); };
+tampil();
+</script>
+</body>
+</html>
