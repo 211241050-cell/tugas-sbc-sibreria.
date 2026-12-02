@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crunch Bay – Cemilan Seru, Rasa Juara!</title>
+<meta name="description" content="Crunch Bay: makaroni pedas, basreng, kerupuk, pisang sale, dan keripik singkong yang renyah, gurih, dan seru.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#FFF6DE;--surface:#FFFFFF;--ink:#3B1F14;--muted:#6E4B3A;--yellow:#FFC72C;--orange:#FF7A1A;--chili:#E63B1F;--choc:#3B1F14;--on-choc:#FFF6DE;--line:#EBD9AE;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241209;--surface:#38200F;--ink:#FFF1D0;--muted:#D9B78F;--choc:#120803;--on-choc:#FFF1D0;--line:#5A3A22}}
+:root[data-theme="dark"]{--bg:#241209;--surface:#38200F;--ink:#FFF1D0;--muted:#D9B78F;--choc:#120803;--on-choc:#FFF1D0;--line:#5A3A22}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--choc);color:var(--on-choc)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font:800 24px "Baloo 2",system-ui,sans-serif;text-decoration:none;color:var(--yellow)}
+nav{display:flex;gap:18px;font-weight:800;font-size:15px}
+nav a{text-decoration:none}nav a:hover{color:var(--yellow)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--choc)}
+.hero{background:var(--yellow);color:#3B1F14;padding:48px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+.hero h1{font-size:clamp(46px,11vw,92px);font-weight:800;letter-spacing:-.01em}
+.hero h1 span{display:block;color:var(--chili)}
+.hero p{font-size:19px;max-width:30em;margin:18px 0 26px}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--choc);color:#FFF6DE;border:3px solid var(--choc);transition:transform .15s}
+.btn:hover{transform:rotate(-2deg) scale(1.03)}
+.btn.alt{background:transparent;color:#3B1F14;margin-left:8px}
+.logo-card{justify-self:center;width:min(78vw,340px);background:#fff;border-radius:50%;padding:10px;border:6px solid var(--choc);box-shadow:10px 10px 0 var(--orange);transform:rotate(4deg)}
+.logo-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:50%}
+.strip{background:var(--choc);color:var(--yellow);font:800 20px "Baloo 2",sans-serif;white-space:nowrap;overflow:hidden;padding:10px 0}
+.strip div{display:inline-block;padding-left:100%;animation:run 28s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.strip div{animation:none;padding-left:20px}html{scroll-behavior:auto}}
+section{padding:64px 0}
+h2{font-size:clamp(34px,7vw,52px);font-weight:800;margin-bottom:8px}
+.lead{color:var(--muted);max-width:36em;margin:0 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{font:800 15px Nunito,sans-serif;padding:9px 18px;border-radius:999px;border:2px solid var(--choc);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.chip:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--chili);outline-offset:3px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+.p{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px}
+.p:nth-child(3n+1){border-radius:30px 12px 30px 12px}
+.p img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;margin-bottom:6px}.o.ig{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-top:6px;padding:7px 12px}.o{margin-top:10px;text-align:center;font-weight:800;font-size:14px;text-decoration:none;background:var(--orange);color:#fff;padding:9px 12px;border-radius:999px}
+.p h3{font-size:22px;font-weight:800}
+.p small{color:var(--muted);font-size:14px}
+.heat{margin-top:auto;font-size:15px}
+.p[hidden]{display:none}.p h3,.p small,.p .pr,.p .heat{padding:0 6px}.pr{font:800 21px "Baloo 2",sans-serif;color:var(--chili)}
+.owner .wrap{display:grid;gap:36px;align-items:center}.owner figure{margin:0;justify-self:center;width:min(78vw,300px);transform:rotate(-3deg)}.owner img{width:100%;height:auto;display:block;border-radius:28px;border:6px solid var(--choc);box-shadow:10px 10px 0 var(--yellow)}.owner figcaption{margin-top:18px;text-align:center;font-weight:800}.owner .btn{margin-top:6px}.owner .btn.alt{color:var(--ink);margin-left:0}@media (min-width:820px){.owner .wrap{grid-template-columns:.7fr 1.3fr}}.rev .wrap{display:grid;gap:32px;align-items:center}.rev video{width:100%;max-width:300px;aspect-ratio:464/832;display:block;justify-self:center;border-radius:26px;border:6px solid var(--choc);box-shadow:10px 10px 0 var(--orange);background:#000}.rev ul{padding-left:0;list-style:none;margin:0 0 18px;display:grid;gap:10px}.rev li{background:var(--surface);border-left:8px solid var(--yellow);border-radius:0 16px 16px 0;padding:12px 18px;font-weight:600}.rev cite{font-style:normal;font-weight:800;color:var(--muted)}@media (min-width:820px){.rev .wrap{grid-template-columns:.7fr 1.3fr}}.about{background:var(--surface);border-block:2px solid var(--line)}
+.two{display:grid;gap:32px}
+.mean{display:grid;gap:12px}
+.mean div{background:var(--bg);border-left:8px solid var(--orange);padding:12px 18px;border-radius:0 16px 16px 0}
+.mean b{font:800 20px "Baloo 2",sans-serif}
+.swatches{display:flex;gap:10px;margin-top:20px}
+.swatches i{width:44px;height:44px;border-radius:50%;border:3px solid var(--choc);display:block}
+.traits{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.t{padding:22px;border-radius:24px;color:#3B1F14;font-weight:600}
+.t h3{font-size:26px;font-weight:800}
+.t:nth-child(1){background:var(--yellow)}.t:nth-child(2){background:#FF9A3D}.t:nth-child(3){background:#FFD966}.t:nth-child(4){background:#FFB35C}.t:nth-child(5){background:#FFE9A0}
+.promise{background:var(--choc);color:var(--on-choc);text-align:center}
+.promise h2{color:var(--yellow)}
+.promise p{max-width:32em;margin:12px auto 28px;font-size:19px}
+.slogans{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.slogans span{border:2px dashed var(--yellow);border-radius:999px;padding:8px 18px;font-weight:800}
+.contact{background:var(--orange);color:#3B1F14;text-align:center}
+.contact p{max-width:30em;margin:10px auto 26px}
+footer{background:var(--choc);color:var(--on-choc);padding:28px 0;font-size:14px;text-align:center}
+@media (min-width:820px){.hero .wrap{grid-template-columns:1.25fr .75fr}.two{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){nav a:nth-child(3){display:none}.btn.alt{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#atas">Crunch Bay</a>
+<nav><a href="#produk">Produk</a><a href="#tentang">Tentang</a><a href="#karakter">Karakter</a><a href="#pesan">Pesan</a></nav></div></header>
+
+<main id="atas">
+<div class="hero"><div class="wrap">
+<div><h1>Cemilan Seru,<span>Rasa Juara!</span></h1>
+<p>Makaroni pedas, basreng, aneka kerupuk, pisang sale, sampai keripik singkong. Renyah, gurih, dan pas menemani kuliah, kerja, atau kumpul bareng teman.</p>
+<a class="btn" href="#produk">Lihat produk</a><a class="btn alt" href="#pesan">Cara pesan</a></div>
+<div class="logo-card"><img src="assets/logo.jpg" alt="Logo Crunch Bay dengan tagline Renyahnya Bikin Happy" width="520" height="520"></div>
+</div></div>
+<div class="strip" aria-hidden="true"><div>Renyahnya Bikin Happy! ✦ Sekali Crunch, Bikin Nagih! ✦ Ngemil Seru, Mood Maju! ✦ Crunch It, Enjoy It! ✦ </div></div>
+
+<section id="produk"><div class="wrap">
+<h2>Pilih cemilanmu</h2>
+<p class="lead">Sembilan pilihan cemilan dengan rasa gurih, pedas, dan manis. Filter sesuai selera.</p>
+<div class="chips" role="group" aria-label="Filter rasa">
+<button class="chip" data-f="all" aria-pressed="true">Semua</button>
+<button class="chip" data-f="pedas" aria-pressed="false">Pedas</button>
+<button class="chip" data-f="gurih" aria-pressed="false">Gurih</button>
+<button class="chip" data-f="manis" aria-pressed="false">Manis</button></div>
+<div class="grid" id="grid">
+<article class="p" data-t="pedas gurih"><img src="assets/makaroni-pedas.jpg" alt="Foto Makaroni Pedas" width="440" height="440" loading="lazy"><h3>Makaroni Pedas</h3><b class="pr">Rp5.000</b><small>Makaroni renyah dengan bumbu pedas yang kuat.</small><span class="heat">Pedas 🔥🔥🔥</span><a class="o" href="https://wa.me/6285892256885?text=Halo%20Crunch%20Bay%2C%20saya%20mau%20pesan%20Makaroni%20Pedas.">Pesan via WhatsApp</a><a class="o ig" href="https://www.instagram.com/abayyren_">Pesan via Instagram</a></article>
+<article class="p" data-t="pedas gurih"><img src="assets/basreng.jpg" alt="Foto Basreng" width="440" height="440" loading="lazy"><h3>Basreng</h3><b class="pr">Rp5.000</b><small>Bakso goreng garing, gurih, dan bikin nagih.</small><span class="heat">Pedas 🔥🔥</span><a class="o" href="https://wa.me/6285892256885?text=Halo%20Crunch%20Bay%2C%20saya%20mau%20pesan%20Basreng.">Pesan via WhatsApp</a><a class="o ig" href="https://www.instagram.com/abayyren_">Pesan via Instagram</a></article>
+<article class="p" data-t="pedas gurih"><img src="assets/kerupuk-jablay.jpg" alt="Foto Kerupuk Jablay" width="440" height="440" loading="lazy"><h3>Kerupuk Jablay</h3><b class="pr">Rp5.000</b><small>Kerupuk renyah dengan taburan bumbu berani.</small><span class="heat">Pedas 🔥🔥🔥</span><a class="o" href="https://wa.me/6285892256885?text=Halo%20Crunch%20Bay%2C%20saya%20mau%20pesan%20Kerupuk%20Jablay.">Pesan via WhatsApp</a><a class="o ig" href="https://www.instagram.com/abayyren_">Pesan via Instagram</a></article>
+<article class="p" data-t="pedas gurih"><img src="assets/kerupuk-seblak.jpg" alt="Foto Kerupuk Seblak" width="440" height="440" loading="lazy"><h3>Kerupuk Seblak</h3><b class="pr">Rp5.000</b><small>Rasa seblak dalam gigitan kerupuk yang garing.</small><span class="heat">Pedas 🔥🔥🔥</span><a class="o" href="https://wa.me/6285892256885?text=Halo%20Crunch%20Bay%2C%20saya%20mau%20pesan%20Kerupuk%20Seblak.">Pesan via WhatsApp</a><a class="o ig" href="https://www.instagram.com/abayyren_">Pesan via Instagram</a></article>
+<article class="p" data-t="gurih"><img src="assets/kerupuk-jengkol.jpg" alt="Foto Kerupuk Jengkol" width="440" height="440" loading="lazy"><h3>Kerupuk Jengkol</h3><b class="pr">Rp5.000</b><small>Gurih khas untuk pecinta rasa yang beda.</small><span class="heat">Gurih 😋</span><a class="o" href="https://wa.me/6285892256885?text=Halo%20Crunch%20Bay%2C%20saya%20mau%20pesan%20Kerupuk%20Jengkol.">Pesan via WhatsApp</a><a class="o ig" href="https://www.instagram.com/abayyren_">Pesan via Instagram</a></article>
+<article class="p" data-t="manis"><img src="assets/pisang-sale.jpg" alt="Foto Pisang Sale" width="440" height="440" loading="lazy"><h3>Pisang Sale</h3><b class="pr">Rp5.000</b><small>Pisang yang dijemur dan digoreng, manis legit.</small><span class="heat">Manis 🍯</span><a class="o" href="https://wa.me/6285892256885?text=Halo%20Crunch%20Bay%2C%20saya%20mau%20pesan%20Pisang%20Sale.">Pesan via WhatsApp</a><a class="o ig" href="https://www.instagram.com/abayyren_">Pesan via Instagram</a></article>
+<article class="p" data-t="gurih"><img src="assets/pisang-kuning-gurih.jpg" alt="Foto Pisang Kuning Gurih" width="440" height="440" loading="lazy"><h3>Pisang Kuning Gurih</h3><b class="pr">Rp5.000</b><small>Pisang kuning dengan sentuhan gurih yang renyah.</small><span class="heat">Gurih 😋</span><a class="o" href="https://wa.me/6285892256885?text=Halo%20Crunch%20Bay%2C%20saya%20mau%20pesan%20Pisang%20Kuning%20Gurih.">Pesan via WhatsApp</a><a class="o ig" href="https://www.instagram.com/abayyren_">Pesan via Instagram</a></article>
+<article class="p" data-t="gurih"><img src="assets/kerupuk-bintang.jpg" alt="Foto Kerupuk Bintang" width="440" height="440" loading="lazy"><h3>Kerupuk Bintang</h3><b class="pr">Rp5.000</b><small>Kerupuk bentuk bintang, cocok untuk ngemil santai.</small><span class="heat">Gurih 😋</span><a class="o" href="https://wa.me/6285892256885?text=Halo%20Crunch%20Bay%2C%20saya%20mau%20pesan%20Kerupuk%20Bintang.">Pesan via WhatsApp</a><a class="o ig" href="https://www.instagram.com/abayyren_">Pesan via Instagram</a></article>
+<article class="p" data-t="gurih"><img src="assets/keripik-singkong.jpg" alt="Foto Keripik Singkong" width="440" height="440" loading="lazy"><h3>Keripik Singkong</h3><b class="pr">Rp5.000</b><small>Tipis, renyah, dan gurih. Klasik yang selalu laku.</small><span class="heat">Gurih 😋</span><a class="o" href="https://wa.me/6285892256885?text=Halo%20Crunch%20Bay%2C%20saya%20mau%20pesan%20Keripik%20Singkong.">Pesan via WhatsApp</a><a class="o ig" href="https://www.instagram.com/abayyren_">Pesan via Instagram</a></article>
+</div></div></section>
+
+<section class="rev" id="review"><div class="wrap"><video controls playsinline preload="metadata" poster="assets/video-poster.jpg" src="assets/video-review.mp4" aria-label="Video review pelanggan Crunch Bay">Video tidak bisa diputar di perangkat ini.</video><div><h2>Review jujur dari pelanggan</h2><p class="lead">Simak video review pelanggan yang mencoba aneka cemilan Crunch Bay serba Rp5.000.</p><ul><li>Rasanya gurih dan bikin nagih lagi.</li><li>Perpaduan pedas dan manisnya pas banget.</li><li>Cocok untuk pecinta pedas dan pecinta makanan murah.</li></ul><cite>Poin dari video review pelanggan Crunch Bay</cite></div></div></section>
+
+<section class="about" id="tentang"><div class="wrap two">
+<div><h2>Kenapa “Crunch Bay”?</h2>
+<p class="lead">Dua kata yang mudah diucapkan: sensasi renyah dari “Crunch” dan sentuhan personal dari nama pemilik kami, Bainal.</p>
+<div class="mean"><div><b>Crunch</b><br>Bunyi dan sensasi renyah, karakter utama semua produk kami.</div>
+<div><b>Bay</b><br>Diambil dari nama pemilik brand, Bainal. Singkat, mudah diingat, dan gampang dikenal setiap pembeli.</div></div></div>
+<div><h2>Warna yang menggugah selera</h2>
+<p class="lead">Kuning yang ceria, oranye yang berani, dan cokelat yang hangat seperti warna keripik dan makaroni favoritmu.</p>
+<div class="swatches" aria-label="Palet warna brand"><i style="background:#FFC72C" title="Kuning"></i><i style="background:#FF7A1A" title="Oranye"></i><i style="background:#3B1F14" title="Cokelat"></i></div></div>
+</div></section>
+
+<section class="owner" id="pemilik"><div class="wrap"><figure><img src="assets/pemilik.jpg" alt="Foto Muhammad Bainal Ikhwan, pemilik Crunch Bay" width="520" height="650" loading="lazy"><figcaption>Muhammad Bainal Ikhwan<br><span style="font-weight:400;color:var(--muted)">Pemilik Crunch Bay</span></figcaption></figure><div><h2>Kenalan dengan Pemilik Crunch Bay</h2><p class="lead">Halo, saya Muhammad Bainal Ikhwan, mahasiswa Ilmu Komunikasi dari Universitas Dian Nusantara sekaligus pemilik Crunch Bay.</p><p class="lead">Saya membangun Crunch Bay sebagai brand camilan yang ingin menghadirkan pengalaman ngemil yang seru, lezat, dan menyenangkan bagi semua orang.</p><p class="lead">Melalui Crunch Bay, saya ingin menghadirkan camilan dengan rasa yang berkualitas, harga terjangkau, dan bisa dinikmati berbagai kalangan, mulai dari pelajar hingga pekerja.</p><p class="lead">Bagi saya, Crunch Bay bukan sekadar bisnis camilan, tetapi juga langkah awal untuk belajar, berkembang, dan menciptakan sesuatu yang bernilai.</p><a class="btn" href="https://wa.me/6285892256885?text=Halo%20Bainal%2C%20saya%20mau%20tanya%20soal%20Crunch%20Bay.">Chat WhatsApp</a> <a class="btn alt" href="https://www.instagram.com/abayyren_">Instagram @abayyren_</a></div></div></section>
+
+<section id="karakter"><div class="wrap">
+<h2>Lima karakter kami</h2>
+<p class="lead">Crunch Bay ingin dekat dengan kamu: remaja, mahasiswa, pekerja, dan siapa saja yang suka ngemil.</p>
+<div class="traits">
+<div class="t"><h3>Fun</h3>Santai dan menyenangkan, teman ngemil bareng sahabat.</div>
+<div class="t"><h3>Berani</h3>Rasa pedas dan gurih yang kuat dan khas.</div>
+<div class="t"><h3>Ceria</h3>Warna cerah yang energik dan positif.</div>
+<div class="t"><h3>Kekinian</h3>Tampilan modern yang cocok untuk media sosial.</div>
+<div class="t"><h3>Friendly</h3>Mudah diterima dan dekat dengan semua kalangan.</div>
+</div></div></section>
+
+<section class="promise"><div class="wrap">
+<h2>Janji Crunch Bay</h2>
+<p>Menghadirkan berbagai pilihan cemilan yang renyah, gurih, lezat, dan seru untuk menemani setiap momen.</p>
+<div class="slogans"><span>Cemilan Seru, Rasa Juara!</span></div>
+</div></section>
+
+<section class="contact" id="pesan"><div class="wrap">
+<h2>Mau ngemil sekarang?</h2>
+<p>Hubungi kami untuk pesan atau tanya varian. Chat kami di WhatsApp 0858-9225-6885.<br><b>Catatan:</b> selain lewat WhatsApp, kamu juga bisa pesan langsung lewat Instagram <b>@abayyren_</b>.</p>
+<a class="btn" href="https://wa.me/6285892256885?text=Halo%20Crunch%20Bay%2C%20saya%20mau%20pesan%20cemilan.">Pesan lewat WhatsApp</a><a class="btn alt" href="https://www.instagram.com/abayyren_">Pesan lewat Instagram</a>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Crunch Bay. Teman ngemil yang seru di setiap momen. <a href="https://www.instagram.com/abayyren_">Instagram @abayyren_</a></div></footer>
+
+<script>
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});
+var f=b.dataset.f;document.querySelectorAll('.p').forEach(function(p){p.hidden=!(f==='all'||p.dataset.t.split(' ').indexOf(f)>-1)})})});
+</script>
+</body>
+</html>
